@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bk2fti6ujjarg"]
+
+[ext_resource type="Script" uid="uid://2id2mk5eskon" path="res://Collision/player_movement.gd" id="1_10sre"]
+[ext_resource type="ArrayMesh" uid="uid://bhbgpcp3savdm" path="res://Collision/character-female-b.obj" id="1_128ch"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_128ch"]
+friction = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10sre"]
+size = Vector3(0.8670044, 0.7675781, 0.6963196)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_128ch"]
+albedo_color = Color(3.080368e-06, 0.49994957, 0.5005934, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_128ch"]
+material = SubResource("StandardMaterial3D_128ch")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10sre"]
+albedo_color = Color(0, 0.49803922, 0.5019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hdbpq"]
+material = SubResource("StandardMaterial3D_10sre")
+
+[node name="Player" type="RigidBody3D" unique_id=1496520753]
+physics_material_override = SubResource("PhysicsMaterial_128ch")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_10sre")
+
+[node name="PlayerModel" type="MeshInstance3D" parent="." unique_id=1681814859]
+mesh = ExtResource("1_128ch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=802684653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.383, 0)
+shape = SubResource("BoxShape3D_10sre")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=724125678]
+transform = Transform3D(-0.99999744, 0, -0.0022515357, -0.0005152114, 0.9734672, 0.22882606, 0.0021917962, 0.22882661, -0.97346467, 0.0021472424, 1.166619, -1.3462789)
+
+[node name="Ski1" type="MeshInstance3D" parent="." unique_id=2137054318]
+transform = Transform3D(0.12819198, 0, 0, 0, 0.05189091, 0, 0, 0, 0.7252014, -0.07963538, 0, 0.11674404)
+mesh = SubResource("BoxMesh_128ch")
+
+[node name="Ski2" type="MeshInstance3D" parent="." unique_id=2032922112]
+transform = Transform3D(0.12632155, 0, 0, 0, 0.05189091, 0, 0, 0, 0.7252014, 0.07723558, 0, 0.11674404)
+mesh = SubResource("BoxMesh_128ch")
+
+[node name="SkiHands1" type="MeshInstance3D" parent="." unique_id=742487126]
+transform = Transform3D(0.047062814, 0, 0, 0, 0.40890196, 0, 0, 0, 0.048640788, -0.3222663, 0.18138465, 0.04546976)
+mesh = SubResource("BoxMesh_hdbpq")
+
+[node name="SkiHands2" type="MeshInstance3D" parent="." unique_id=21558146]
+transform = Transform3D(0.047062814, 0, 0, 0, 0.40890196, 0, 0, 0, 0.048640788, 0.3184907, 0.18138465, 0.04546976)
+mesh = SubResource("BoxMesh_hdbpq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

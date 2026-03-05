@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bgk3tk4v8d38p"]
+
+[ext_resource type="Script" uid="uid://d1wcj2xcjh4tb" path="res://Balloon Popper/balloon_manager.gd" id="1_hm4d0"]
+[ext_resource type="PackedScene" uid="uid://fanlyxx1ditl" path="res://Balloon Popper/balloon.tscn" id="2_bxkad"]
+
+[sub_resource type="Environment" id="Environment_wurlu"]
+background_mode = 1
+background_color = Color(0.5803922, 1, 1, 1)
+
+[node name="Main" type="Node3D" unique_id=2113816464]
+script = ExtResource("1_hm4d0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=545607499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0058669, 3.5118492)
+fov = 78.3
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=571452328]
+transform = Transform3D(1, 0, 0, 0, 0.6017732, 0.798667, 0, -0.798667, 0.6017732, 0, 2.4702635, 4.238224)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=902229471]
+environment = SubResource("Environment_wurlu")
+
+[node name="Balloon" parent="." unique_id=2125793858 instance=ExtResource("2_bxkad")]
+
+[node name="Balloon2" parent="." unique_id=2019478281 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3234619, 0.9786986, 0)
+
+[node name="Balloon3" parent="." unique_id=868970945 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6765381, 1.9786986, 0)
+
+[node name="Balloon4" parent="." unique_id=1914584667 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6765381, -0.021301389, 0)
+
+[node name="Balloon5" parent="." unique_id=1675709763 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6765381, 0.9786986, 0)
+
+[node name="Balloon6" parent="." unique_id=593496187 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3234619, 1.9786986, 0)
+
+[node name="Balloon7" parent="." unique_id=964723990 instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4810656, -0.2503984, -0.048808098)
+
+[node name="Score" type="Label" parent="." unique_id=744399536]
+modulate = Color(0, 0, 0, 1)
+offset_left = 30.0
+offset_top = 23.0
+offset_right = 70.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+horizontal_alignment = 1

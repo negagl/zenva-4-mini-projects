@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cbsxcrv6sk84s"]
+
+[ext_resource type="Material" uid="uid://c54ohtv8vkrfp" path="res://Collision/tree_trunk.tres" id="1_bbrgb"]
+[ext_resource type="Material" uid="uid://c6jelke7cu86x" path="res://Collision/tree_leaves.tres" id="2_i1u12"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fv6dv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_nc17b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fv6dv"]
+height = 2.2004395
+radius = 0.25585938
+
+[node name="Tree" type="StaticBody3D" unique_id=1667319661 groups=["Tree"]]
+
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=2024528147]
+transform = Transform3D(0.5, 0, 0, 0, 0.715893, 0, 0, 0, 0.5, 0, 0.54809177, 0)
+material_override = ExtResource("1_bbrgb")
+mesh = SubResource("CylinderMesh_fv6dv")
+
+[node name="Leaves" type="MeshInstance3D" parent="." unique_id=723405187]
+transform = Transform3D(1, 0, 0, 0, 0.52305055, 0, 0, 0, 1, 0, 1.4819179, 0)
+material_override = ExtResource("2_i1u12")
+mesh = SubResource("SphereMesh_nc17b")
+
+[node name="Leaves2" type="MeshInstance3D" parent="." unique_id=68639615]
+transform = Transform3D(0.72530013, 0, 0, 0, 0.52305055, 0, 0, 0, 0.6655488, 0, 1.887408, 0)
+material_override = ExtResource("2_i1u12")
+mesh = SubResource("SphereMesh_nc17b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1322825300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93444824, 0)
+shape = SubResource("CylinderShape3D_fv6dv")
